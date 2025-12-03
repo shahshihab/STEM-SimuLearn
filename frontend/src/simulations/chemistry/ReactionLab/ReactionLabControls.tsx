@@ -10,6 +10,7 @@ import {
   REPLACEMENT_COMPOUNDS,
   ReactionLabEngine,
 } from './reactionLabDatabase';
+import { useLanguage } from '../../../contexts/LanguageContext';
 
 interface ReactionLabControlsProps {
   params: ReactionLabParams;
@@ -24,8 +25,9 @@ const ReactionLabControls = ({
   isRunning,
   onParamsChange,
   onToggleRunning,
-  onReset,
+  onReset
 }: ReactionLabControlsProps) => {
+  const { t } = useLanguage();
   const reactionTypes: { value: ReactionType; label: string; description: string; icon: string }[] = [
     { value: 'composition', label: 'Composition', description: 'A + B → AB', icon: '🔗' },
     { value: 'decomposition', label: 'Decomposition', description: 'AB → A + B', icon: '💥' },
@@ -63,12 +65,12 @@ const ReactionLabControls = ({
       {/* Header */}
       <div className="flex items-center gap-2 mb-4">
         <Beaker className="w-6 h-6 text-yellow-400" />
-        <h2 className="text-xl font-bold text-white">Reaction Controls</h2>
+        <h2 className="text-xl font-bold text-white">{t('simulationControls.reactionControls')}</h2>
       </div>
 
       {/* Reaction Type Selector */}
       <div className="bg-gray-800 p-4 rounded-xl border border-gray-700">
-        <h3 className="text-sm font-semibold text-yellow-400 mb-3">Reaction Type</h3>
+        <h3 className="text-sm font-semibold text-yellow-400 mb-3">{t('simulationControls.reactionType')}</h3>
         <div className="space-y-2">
           {reactionTypes.map((type) => (
             <label
@@ -103,19 +105,19 @@ const ReactionLabControls = ({
 
       {/* Reactants Selection */}
       <div className="bg-gray-800 p-4 rounded-xl border border-gray-700">
-        <h3 className="text-sm font-semibold text-cyan-400 mb-3">Select Reactants</h3>
+        <h3 className="text-sm font-semibold text-cyan-400 mb-3">{t('simulationControls.selectReactants')}</h3>
 
         {/* Composition */}
         {params.reactionType === 'composition' && (
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Element A</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.elementA')}</label>
               <select
                 value={params.elementA || ''}
                 onChange={(e) => onParamsChange({ elementA: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
               >
-                <option value="">Select Element A</option>
+                <option value="">{t('simulationControls.selectElementA')}</option>
                 {COMBINATION_ELEMENTS_A.map((el) => (
                   <option key={el.symbol} value={el.symbol}>
                     {el.symbol} - {el.name} ({el.molarMass} g/mol)
@@ -124,13 +126,13 @@ const ReactionLabControls = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Element B</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.elementB')}</label>
               <select
                 value={params.elementB || ''}
                 onChange={(e) => onParamsChange({ elementB: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
               >
-                <option value="">Select Element B</option>
+                <option value="">{t('simulationControls.selectElementB')}</option>
                 {COMBINATION_ELEMENTS_B.map((el) => (
                   <option key={el.symbol} value={el.symbol}>
                     {el.symbol} - {el.name} ({el.molarMass} g/mol)
@@ -144,13 +146,13 @@ const ReactionLabControls = ({
         {/* Decomposition */}
         {params.reactionType === 'decomposition' && (
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1">Compound</label>
+            <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.compound')}</label>
             <select
               value={params.compound || ''}
               onChange={(e) => onParamsChange({ compound: e.target.value })}
               className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
             >
-              <option value="">Select Compound</option>
+              <option value="">{t('simulationControls.selectCompound')}</option>
               {DECOMPOSITION_COMPOUNDS.map((compound) => (
                 <option key={compound.symbol} value={compound.symbol}>
                   {compound.symbol} - {compound.name} ({compound.molarMass} g/mol)
@@ -164,13 +166,13 @@ const ReactionLabControls = ({
         {params.reactionType === 'acidBase' && (
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Acid 🔴</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.acid')} 🔴</label>
               <select
                 value={params.acid || ''}
                 onChange={(e) => onParamsChange({ acid: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-red-900/50 rounded-lg text-white text-sm focus:ring-2 focus:ring-red-500 focus:border-transparent"
               >
-                <option value="">Select Acid</option>
+                <option value="">{t('simulationControls.selectAcid')}</option>
                 {ACIDS.map((acid) => (
                   <option key={acid.symbol} value={acid.symbol}>
                     {acid.symbol} - {acid.name} ({acid.molarMass} g/mol)
@@ -179,13 +181,13 @@ const ReactionLabControls = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Base 🔵</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.base')} 🔵</label>
               <select
                 value={params.base || ''}
                 onChange={(e) => onParamsChange({ base: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-blue-900/50 rounded-lg text-white text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
-                <option value="">Select Base</option>
+                <option value="">{t('simulationControls.selectBase')}</option>
                 {BASES.map((base) => (
                   <option key={base.symbol} value={base.symbol}>
                     {base.symbol} - {base.name} ({base.molarMass} g/mol)
@@ -200,13 +202,13 @@ const ReactionLabControls = ({
         {params.reactionType === 'singleReplacement' && (
           <div className="space-y-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Free Element (Metal)</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.freeElement')}</label>
               <select
                 value={params.element || ''}
                 onChange={(e) => onParamsChange({ element: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
               >
-                <option value="">Select Element</option>
+                <option value="">{t('simulationControls.selectElement')}</option>
                 {REPLACEMENT_ELEMENTS.map((el) => (
                   <option key={el.symbol} value={el.symbol}>
                     {el.symbol} - {el.name} (Reactivity: {el.reactivity})
@@ -215,13 +217,13 @@ const ReactionLabControls = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Compound</label>
+              <label className="block text-xs font-medium text-gray-400 mb-1">{t('simulationControls.compoundForReplacement')}</label>
               <select
                 value={params.compoundForReplacement || ''}
                 onChange={(e) => onParamsChange({ compoundForReplacement: e.target.value })}
                 className="w-full px-3 py-2 bg-gray-900 border border-gray-600 rounded-lg text-white text-sm focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
               >
-                <option value="">Select Compound</option>
+                <option value="">{t('simulationControls.selectCompoundForReplacement')}</option>
                 {REPLACEMENT_COMPOUNDS.map((compound) => (
                   <option key={compound.symbol} value={compound.symbol}>
                     {compound.symbol} - {compound.name}
@@ -231,7 +233,7 @@ const ReactionLabControls = ({
             </div>
             <div className="bg-blue-900/20 border border-blue-800/50 rounded-lg p-2">
               <p className="text-blue-300 text-xs">
-                💡 Higher reactivity number = more reactive. Element must be MORE reactive than the metal in the compound.
+                {t('simulationControls.reactivityNote')}
               </p>
             </div>
           </div>
@@ -240,11 +242,11 @@ const ReactionLabControls = ({
 
       {/* Quantity Controls */}
       <div className="bg-gray-800 p-4 rounded-xl border border-gray-700">
-        <h3 className="text-sm font-semibold text-purple-400 mb-3">Quantities (grams)</h3>
+        <h3 className="text-sm font-semibold text-purple-400 mb-3">{t('simulationControls.quantitiesInGrams')}</h3>
         <div className="space-y-3">
           <div>
             <div className="flex justify-between text-xs mb-1">
-              <span className="text-gray-400">Reactant 1</span>
+              <span className="text-gray-400">{t('simulationControls.reactant1')}</span>
               <span className="text-purple-300 font-mono">{params.reactant1Amount} g</span>
             </div>
             <input
@@ -259,7 +261,7 @@ const ReactionLabControls = ({
           {params.reactionType !== 'decomposition' && (
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-gray-400">Reactant 2</span>
+                <span className="text-gray-400">{t('simulationControls.reactant2')}</span>
                 <span className="text-purple-300 font-mono">{params.reactant2Amount} g</span>
               </div>
               <input
@@ -277,9 +279,9 @@ const ReactionLabControls = ({
 
       {/* Temperature Control */}
       <div className="bg-gray-800 p-4 rounded-xl border border-gray-700">
-        <h3 className="text-sm font-semibold text-orange-400 mb-3">Temperature</h3>
+        <h3 className="text-sm font-semibold text-orange-400 mb-3">{t('simulationControls.temperature')}</h3>
         <div className="flex justify-between text-xs mb-1">
-          <span className="text-gray-400">Reaction Speed</span>
+          <span className="text-gray-400">{t('simulationControls.reactionSpeed')}</span>
           <span className="text-orange-300 font-mono">{params.temperature}°C</span>
         </div>
         <input
@@ -291,8 +293,8 @@ const ReactionLabControls = ({
           className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-500"
         />
         <div className="flex justify-between text-xs text-gray-500 mt-1">
-          <span>Cold</span>
-          <span>Hot</span>
+          <span>{t('simulationControls.cold')}</span>
+          <span>{t('simulationControls.hot')}</span>
         </div>
       </div>
 
@@ -313,10 +315,10 @@ const ReactionLabControls = ({
             )}
             <div className="flex-1">
               <div className={`font-medium text-sm ${reaction.valid ? 'text-green-300' : 'text-red-300'}`}>
-                {reaction.valid ? 'Reaction Possible!' : 'No Reaction'}
+                {reaction.valid ? t('simulationControls.reactionPossible') : t('simulationControls.noReaction')}
               </div>
               <div className="font-mono text-xs mt-1 text-gray-300 break-all">
-                {reaction.equation || 'Select reactants to see equation'}
+                {reaction.equation || t('simulationControls.selectReactantsToSeeEquation')}
               </div>
               {reaction.errorMessage && (
                 <p className="text-xs text-red-400 mt-2">{reaction.errorMessage}</p>
@@ -347,12 +349,12 @@ const ReactionLabControls = ({
           {isRunning ? (
             <>
               <Pause className="w-5 h-5" />
-              <span>Pause</span>
+              <span>{t('simulationControls.pause')}</span>
             </>
           ) : (
             <>
               <Play className="w-5 h-5" />
-              <span>Start Reaction</span>
+              <span>{t('simulationControls.startReaction')}</span>
             </>
           )}
         </button>

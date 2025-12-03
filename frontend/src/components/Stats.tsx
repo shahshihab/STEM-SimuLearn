@@ -1,28 +1,30 @@
 import { Users, School, Star, Beaker, Quote } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const Stats = () => {
+  const { t } = useLanguage();
   const stats = [
     { 
       value: '50+', 
-      label: 'Interactive Simulations', 
+      labelKey: 'stats.statsCards.simulations', 
       icon: <Beaker className="w-6 h-6" />,
       color: 'from-blue-500 to-cyan-500'
     },
     { 
       value: '100K+', 
-      label: 'Active Students', 
+      labelKey: 'stats.statsCards.activeStudents', 
       icon: <Users className="w-6 h-6" />,
       color: 'from-purple-500 to-pink-500'
     },
     { 
       value: '500+', 
-      label: 'Schools & Universities', 
+      labelKey: 'stats.statsCards.schools', 
       icon: <School className="w-6 h-6" />,
       color: 'from-green-500 to-emerald-500'
     },
     { 
       value: '4.9/5', 
-      label: 'Average Rating', 
+      labelKey: 'stats.statsCards.rating', 
       icon: <Star className="w-6 h-6" />,
       color: 'from-orange-500 to-yellow-500'
     }
@@ -36,10 +38,10 @@ const Stats = () => {
       <div className="container mx-auto px-4 relative">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Trusted by <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Educators Worldwide</span>
+            {t('stats.trustedBy.title')} <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{t('stats.trustedBy.titleHighlight')}</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Join thousands of students and educators revolutionizing STEM education with interactive learning
+            {t('stats.trustedBy.subtitle')}
           </p>
         </div>
 
@@ -59,7 +61,7 @@ const Stats = () => {
                 {stat.value}
               </div>
               <div className="text-sm text-gray-500 font-medium">
-                {stat.label}
+                {t(stat.labelKey)}
               </div>
             </div>
           ))}
@@ -69,10 +71,10 @@ const Stats = () => {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-              What Our Community Says
+              {t('stats.testimonials.title')}
             </h3>
             <p className="text-gray-600">
-              Hear from students, teachers, and educators using LabVerse
+              {t('stats.testimonials.subtitle')}
             </p>
           </div>
 
@@ -144,7 +146,7 @@ const Stats = () => {
           {/* Trust Badges */}
           <div className="mt-16 text-center">
             <p className="text-sm text-gray-500 mb-6 font-medium">
-              TRUSTED BY LEADING EDUCATIONAL INSTITUTIONS
+              {t('stats.testimonials.trusted')}
             </p>
             <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
               {['Stanford', 'MIT', 'Harvard', 'UC Berkeley', 'Cambridge'].map((institution, index) => (

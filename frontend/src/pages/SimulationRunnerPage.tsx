@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { ArrowLeft, X } from 'lucide-react';
 import { getSimulationByRoute } from '../simulations/registry';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Dynamic import map for simulation components
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -14,6 +15,7 @@ const simulationComponents: Record<string, React.LazyExoticComponent<React.Compo
 };
 
 const SimulationRunnerPage = () => {
+  const { t } = useLanguage();
   const { category, simulationId } = useParams<{ category: string; simulationId: string }>();
   
   // Find the simulation config
@@ -44,7 +46,7 @@ const SimulationRunnerPage = () => {
                 className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors group"
               >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                <span className="text-sm font-medium">Back to Details</span>
+                <span className="text-sm font-medium">{t('simulationRunner.backToDetails')}</span>
               </Link>
               <div className="h-4 w-px bg-gray-700" />
               <h1 className="text-lg font-semibold text-white">{config.name}</h1>
@@ -53,7 +55,7 @@ const SimulationRunnerPage = () => {
             <Link 
               to={`/simulations/${category}/${simulationId}`}
               className="text-gray-400 hover:text-white transition-colors"
-              title="Close Simulation"
+              title={t('simulationRunner.closeSimulation')}
             >
               <X className="w-5 h-5" />
             </Link>
@@ -65,7 +67,7 @@ const SimulationRunnerPage = () => {
       <div className="container mx-auto px-4 py-6">
         <React.Suspense fallback={
           <div className="flex items-center justify-center h-96">
-            <div className="text-white text-xl">Loading simulation...</div>
+            <div className="text-white text-xl">{t('simulationRunner.loadingSimulation')}</div>
           </div>
         }>
           <SimulationComponent />

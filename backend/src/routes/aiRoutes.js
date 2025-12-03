@@ -6,7 +6,7 @@ const router = express.Router();
 // POST /api/ai/chat - Main chat endpoint
 router.post('/chat', async (req, res) => {
   try {
-    const { messages, simulationData } = req.body;
+    const { messages, simulationData, language = 'en' } = req.body;
 
     // Validation
     if (!messages || !Array.isArray(messages) || messages.length === 0) {
@@ -22,7 +22,7 @@ router.post('/chat', async (req, res) => {
     }
 
     // Get AI response
-    const result = await aiService.chat(messages, simulationData);
+    const result = await aiService.chat(messages, simulationData, language);
 
     res.json({
       success: true,
@@ -42,7 +42,7 @@ router.post('/chat', async (req, res) => {
 // POST /api/ai/suggestions - Generate suggested questions
 router.post('/suggestions', async (req, res) => {
   try {
-    const { simulationData } = req.body;
+    const { simulationData, language = 'en' } = req.body;
 
     if (!simulationData) {
       return res.status(400).json({ 
@@ -50,7 +50,7 @@ router.post('/suggestions', async (req, res) => {
       });
     }
 
-    const result = await aiService.generateSuggestions(simulationData);
+    const result = await aiService.generateSuggestions(simulationData, language);
 
     res.json({
       success: true,

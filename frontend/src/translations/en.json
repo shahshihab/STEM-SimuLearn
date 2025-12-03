@@ -1,0 +1,451 @@
+{
+  "nav": {
+    "home": "Home",
+    "simulations": "Simulations",
+    "about": "About",
+    "contact": "Contact",
+    "tagline": "The Interactive Virtual Science Lab"
+  },
+  "hero": {
+    "badge": "Trusted by 10,000+ Students Worldwide",
+    "title1": "Explore Science",
+    "title2": "Through Interactive Simulations",
+    "subtitle": "Experience hands-on learning with cutting-edge STEM simulations. From chemistry experiments to physics demonstrations, dive into interactive science right from your browser.",
+    "ctaPrimary": "Start Learning",
+    "ctaSecondary": "Watch Demo",
+    "stats": {
+      "simulations": "Interactive Simulations",
+      "students": "Active Students",
+      "subjects": "STEM Subjects",
+      "modules": "Learning Modules",
+      "rating": "Student Rating"
+    },
+    "subjects": {
+      "physics": {
+        "experiments": "Simulations"
+      },
+      "chemistry": {
+        "experiments": "Experiments"
+      },
+      "biology": {
+        "experiments": "Models"
+      },
+      "math": {
+        "experiments": "Tools"
+      }
+    }
+  },
+  "features": {
+    "title": "Why Choose",
+    "titleHighlight": "STEM SimuLearn?",
+    "subtitle": "Discover the power of interactive learning with our comprehensive platform",
+    "mainTitle": "Four Disciplines,",
+    "mainTitleHighlight": "Endless Possibilities",
+    "mainSubtitle": "Access a comprehensive suite of interactive simulations designed to make complex concepts easy to understand",
+    "disciplines": {
+      "physics": {
+        "title": "Physics Simulations",
+        "description": "Explore mechanics, thermodynamics, electromagnetism, and quantum physics through interactive experiments."
+      },
+      "chemistry": {
+        "title": "Chemistry Lab",
+        "description": "Perform virtual chemical reactions, explore molecular structures, and understand chemical principles safely."
+      },
+      "biology": {
+        "title": "Biology Exploration",
+        "description": "Dive into cellular processes, genetics, ecosystems, and human anatomy with detailed visualizations."
+      },
+      "math": {
+        "title": "Mathematics Toolkit",
+        "description": "Visualize functions, solve equations, explore geometry, and understand statistical concepts interactively."
+      }
+    },
+    "additional": {
+      "collaboration": {
+        "title": "Real-time Collaboration",
+        "description": "Work together with classmates on experiments in real-time"
+      },
+      "progress": {
+        "title": "Progress Tracking",
+        "description": "Monitor your learning journey with detailed analytics"
+      },
+      "curriculum": {
+        "title": "Curriculum Aligned",
+        "description": "Content aligned with international science standards"
+      }
+    },
+    "exploreButton": "Explore",
+    "items": {
+      "interactive": {
+        "title": "Interactive Learning",
+        "description": "Engage with realistic simulations that respond to your actions in real-time"
+      },
+      "aiTutor": {
+        "title": "AI-Powered Tutor",
+        "description": "Get instant help and explanations from our intelligent AI assistant"
+      },
+      "comprehensive": {
+        "title": "Comprehensive Content",
+        "description": "Access simulations across Physics, Chemistry, Biology, and Mathematics"
+      },
+      "progress": {
+        "title": "Track Progress",
+        "description": "Monitor your learning journey with detailed analytics and insights"
+      },
+      "accessible": {
+        "title": "Accessible Anywhere",
+        "description": "Learn on any device with our responsive web-based platform"
+      },
+      "safe": {
+        "title": "Safe Environment",
+        "description": "Experiment freely without the risks of a physical laboratory"
+      }
+    }
+  },
+  "stats": {
+    "title": "Learning Impact",
+    "titleHighlight": "by the Numbers",
+    "subtitle": "Join thousands of students already transforming their STEM education",
+    "metrics": {
+      "students": "Active Students",
+      "simulations": "Simulations",
+      "experiments": "Experiments Run",
+      "satisfaction": "Satisfaction Rate"
+    },
+    "trustedBy": {
+      "title": "Trusted by",
+      "titleHighlight": "Educators Worldwide",
+      "subtitle": "Join thousands of students and educators revolutionizing STEM education with interactive learning"
+    },
+    "statsCards": {
+      "simulations": "Interactive Simulations",
+      "activeStudents": "Active Students",
+      "schools": "Schools & Universities",
+      "rating": "Average Rating"
+    },
+    "testimonials": {
+      "title": "What Our Community Says",
+      "subtitle": "Hear from students, teachers, and educators using LabVerse",
+      "trusted": "TRUSTED BY LEADING EDUCATIONAL INSTITUTIONS"
+    }
+  },
+  "cta": {
+    "title": "Ready to Transform Your",
+    "titleHighlight": "Learning Experience?",
+    "subtitle": "Join thousands of students who are already exploring science through interactive simulations",
+    "fullTitle": "Ready to Transform Your Learning Experience?",
+    "fullSubtitle": "Join thousands of students and educators who are already exploring science in a whole new way. Start your journey today—completely free!",
+    "button": "Get Started for Free",
+    "buttonExplore": "Start Exploring Free",
+    "buttonLearnMore": "Learn More",
+    "note": "No credit card required • Start learning in minutes",
+    "features": {
+      "noCard": "No credit card required",
+      "freeForever": "Free forever",
+      "accessAll": "Access all simulations"
+    }
+  },
+  "footer": {
+    "tagline": "Empowering the next generation of scientists and innovators through interactive learning.",
+    "sections": {
+      "product": {
+        "title": "Product",
+        "simulations": "Simulations",
+        "features": "Features",
+        "pricing": "Pricing",
+        "demo": "Demo"
+      },
+      "subjects": {
+        "title": "Subjects",
+        "physics": "Physics",
+        "chemistry": "Chemistry",
+        "biology": "Biology",
+        "mathematics": "Mathematics"
+      },
+      "resources": {
+        "title": "Resources",
+        "documentation": "Documentation",
+        "tutorials": "Tutorials",
+        "blog": "Blog",
+        "support": "Support"
+      },
+      "company": {
+        "title": "Company",
+        "about": "About Us",
+        "contact": "Contact",
+        "careers": "Careers",
+        "privacy": "Privacy Policy"
+      }
+    },
+    "copyright": "© 2024 STEM SimuLearn. All rights reserved."
+  },
+  "simulations": {
+    "title": "Explore Our",
+    "titleHighlight": "STEM Simulations",
+    "subtitle": "Choose from our comprehensive collection of interactive simulations",
+    "browseBySubject": "Browse by Subject",
+    "categories": {
+      "all": "All Subjects",
+      "physics": "Physics",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "math": "Mathematics"
+    },
+    "categoryDescriptions": {
+      "physics": "Explore the fundamental laws of nature through interactive physics simulations",
+      "chemistry": "Discover chemical reactions and molecular interactions in our virtual lab",
+      "biology": "Study living organisms and biological processes through engaging simulations",
+      "math": "Master mathematical concepts with visual and interactive demonstrations"
+    },
+    "actions": {
+      "start": "Start Experiment",
+      "learn": "Learn More",
+      "back": "Back to Simulations"
+    },
+    "comingSoon": {
+      "title": "Future Experiments",
+      "subtitle": "Exciting new simulations in development",
+      "badge": "Coming Soon",
+      "inDevelopment": "In Development"
+    },
+    "emptyState": {
+      "title": "{category} Lab Under Construction",
+      "subtitle": "We're preparing exciting {category} experiments for you. Check back soon!",
+      "exploreOther": "Explore Other Subjects"
+    },
+    "available": "Available",
+    "min": "min"
+  },
+  "simulationDetail": {
+    "overview": "Overview",
+    "objectives": "Learning Objectives",
+    "howItWorks": "How It Works",
+    "tips": "Pro Tips",
+    "startButton": "Start Simulation",
+    "prerequisites": "Prerequisites",
+    "prerequisitesList": {
+      "basic": "Basic understanding of {category} concepts",
+      "scientific": "Familiarity with scientific method and experimentation",
+      "noExperience": "No prior simulation experience required"
+    },
+    "howToUse": "How to Use This Simulation",
+    "steps": {
+      "launch": "Click \"Launch Simulation\" to open the interactive experiment",
+      "adjust": "Adjust parameters using the control panel on the right side",
+      "observe": "Observe changes in real-time and take notes of patterns",
+      "reset": "Reset and experiment with different values to explore thoroughly"
+    },
+    "quickInfo": "Quick Info",
+    "duration": "Duration",
+    "difficulty": "Difficulty",
+    "topicsCovered": "Topics Covered",
+    "minutes": "minutes",
+    "learningGoals": "learning goals",
+    "startExperiment": "Start Experiment",
+    "difficulties": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
+  },
+  "aiTutor": {
+    "title": "AI Tutor",
+    "subtitle": "Ask me anything about this simulation",
+    "placeholder": "Ask a question about the simulation...",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "error": "Failed to get response. Please try again."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "next": "Next",
+    "previous": "Previous",
+    "finish": "Finish"
+  },
+  "chemistry": {
+    "diffusion": {
+      "name": "Gas Diffusion",
+      "description": "Explore how gas particles diffuse across a membrane based on temperature and concentration.",
+      "longDescription": "This simulation demonstrates the process of diffusion - the movement of particles from an area of higher concentration to an area of lower concentration. It's a fundamental concept in chemistry and physics that explains how gases mix, how odors spread, and many biological processes.",
+      "objective1": "Understand particle movement and kinetic theory",
+      "objective2": "Observe the effect of temperature on diffusion rate",
+      "objective3": "Analyze how molecular mass affects particle velocity",
+      "objective4": "Learn about concentration gradients and equilibrium",
+      "howItWorks": "This simulation models gas diffusion through a semi-permeable membrane. Particles move randomly based on kinetic theory, with their speed determined by temperature and mass. Heavier particles (like Nitrogen) move slower than lighter ones (like Helium) at the same temperature. Over time, you'll observe particles moving from high concentration to low concentration until equilibrium is reached.",
+      "keyConcept1": "Particles move randomly and collide elastically",
+      "keyConcept2": "Temperature determines average kinetic energy",
+      "keyConcept3": "Lighter particles diffuse faster than heavier ones",
+      "keyConcept4": "Diffusion continues until concentration equalizes",
+      "control1": "Adjust temperature sliders to change particle speed",
+      "control2": "Modify particle counts to change concentrations",
+      "control3": "Change molecular masses to compare diffusion rates",
+      "control4": "Observe how different parameters affect equilibrium time",
+      "proTip": "Try starting with extreme values (very high vs very low temperature) to see dramatic differences in diffusion rates."
+    },
+    "lechatelier": {
+      "name": "Le Chatelier's Principle",
+      "description": "Explore how chemical equilibrium responds to changes in concentration, temperature, and pressure.",
+      "longDescription": "Le Chatelier's Principle states that when a system at equilibrium is subjected to a stress, it will shift to counteract that stress and establish a new equilibrium. This simulation lets you manipulate concentration, temperature, and pressure to observe how equilibrium shifts in real-time with visual particle representations and color changes.",
+      "objective1": "Understand how equilibrium systems respond to external stresses",
+      "objective2": "Predict the direction of equilibrium shifts based on Le Chatelier's Principle",
+      "objective3": "Analyze the effects of concentration, temperature, and pressure changes",
+      "objective4": "Apply concepts to industrial processes like the Haber process",
+      "objective5": "Interpret equilibrium constant (K) and reaction quotient (Q)",
+      "howItWorks": "This simulation models reversible chemical reactions at equilibrium. Particles represent reactants and products, and their relative amounts change as you apply stresses. The color of the solution changes to reflect the equilibrium position - shifting toward products or reactants based on applied stresses.",
+      "keyConcept1": "Equilibrium is dynamic - forward and reverse reactions occur continuously",
+      "keyConcept2": "Adding reactants shifts equilibrium toward products",
+      "keyConcept3": "Increasing temperature favors the endothermic direction",
+      "keyConcept4": "Increasing pressure favors the side with fewer gas moles",
+      "keyConcept5": "Catalysts speed up equilibrium but don't shift position",
+      "control1": "Select different equilibrium reactions to study",
+      "control2": "Adjust temperature to see thermal effects",
+      "control3": "Change pressure for gas-phase reactions",
+      "control4": "Add or remove reactants/products to shift equilibrium",
+      "control5": "Watch the Q vs K indicator to predict shift direction",
+      "proTip": "Try the N₂O₄ ⇌ 2NO₂ reaction first - you can actually see the color change from colorless to brown as equilibrium shifts!"
+    },
+    "reactionlab": {
+      "name": "Advanced Reaction Lab",
+      "description": "Mix chemicals in test tubes and beakers, observe reactions, and learn stoichiometry with two view modes: Visual Lab and Molecular Level.",
+      "longDescription": "This advanced chemistry simulation offers two exciting ways to explore chemical reactions! In Visual Lab mode, watch chemicals pour from test tubes into beakers with realistic animations, bubbles, steam, and color changes. In Molecular Level mode, see particles collide and react at the atomic scale. Learn about composition, decomposition, acid-base, and single replacement reactions while calculating limiting reagents and theoretical yields.",
+      "objective1": "Understand the four main types of chemical reactions",
+      "objective2": "Learn to balance chemical equations",
+      "objective3": "Calculate stoichiometry including limiting reagents",
+      "objective4": "Compare visual and molecular-level views of reactions",
+      "objective5": "Apply the concept of molar mass and moles",
+      "howItWorks": "Choose between two view modes: Visual Lab shows test tubes, beakers, and realistic lab equipment with pouring animations and color changes. Molecular Level displays particles moving and reacting at the atomic scale. Select a reaction type, choose your chemicals, adjust amounts, and click Start to watch the reaction unfold!",
+      "keyConcept1": "Visual Lab: See test tubes, beakers, pouring, bubbles, and color changes",
+      "keyConcept2": "Molecular View: Watch particles collide and form new compounds",
+      "keyConcept3": "Composition: Two or more elements combine to form a compound",
+      "keyConcept4": "Decomposition: A compound breaks down into simpler substances",
+      "keyConcept5": "Acid-Base: An acid and base react to form salt and water",
+      "keyConcept6": "Single Replacement: One element replaces another in a compound",
+      "keyConcept7": "Limiting Reagent: The reactant that runs out first",
+      "control1": "Toggle between Visual Lab and Molecular Level views at the top",
+      "control2": "Select a reaction type (Composition, Decomposition, Acid-Base, Single Replacement)",
+      "control3": "Choose chemicals from the dropdown menus",
+      "control4": "Adjust reactant amounts with the slider",
+      "control5": "Click Start to begin the reaction",
+      "control6": "View analytics panel for stoichiometry data",
+      "control7": "Click Reset to start over",
+      "proTip": "Try the same reaction in both view modes! Visual Lab is great for understanding what happens in a real lab, while Molecular Level helps you see the particle interactions that cause those changes."
+    }
+  },
+  "simulationRunner": {
+    "backToDetails": "Back to Details",
+    "closeSimulation": "Close Simulation",
+    "loadingSimulation": "Loading simulation..."
+  },
+  "simulationControls": {
+    "numberOfParticles": "Number of Particles",
+    "mass": "Mass (AMU)",
+    "radius": "Radius (pm)",
+    "initialTemperature": "Initial Temperature (K)",
+    "removeDivider": "Remove Divider",
+    "centerOfMass": "Center of Mass",
+    "particleFlowRate": "Particle Flow Rate",
+    "scale": "Scale",
+    "stopwatch": "Stopwatch",
+    "normal": "Normal",
+    "slow": "Slow",
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Reset",
+    "equilibriumReaction": "Equilibrium Reaction",
+    "temperature": "Temperature",
+    "pressure": "Pressure",
+    "exothermic": "Exothermic",
+    "endothermic": "Endothermic",
+    "heatingShiftsRight": "Heating shifts equilibrium RIGHT (→)",
+    "heatingShiftsLeft": "Heating shifts equilibrium LEFT (←)",
+    "higherPressureShiftsRight": "Higher pressure shifts RIGHT (→) (fewer moles)",
+    "higherPressureShiftsLeft": "Higher pressure shifts LEFT (←) (fewer moles)",
+    "pressureNoEffect": "Pressure has no effect (equal moles)",
+    "applyStressConcentration": "Apply Stress (Concentration)",
+    "reactants": "Reactants",
+    "products": "Products",
+    "add": "Add",
+    "remove": "Remove",
+    "reactionControls": "Reaction Controls",
+    "reactionType": "Reaction Type",
+    "selectReactants": "Select Reactants",
+    "elementA": "Element A",
+    "elementB": "Element B",
+    "selectElementA": "Select Element A",
+    "selectElementB": "Select Element B",
+    "compound": "Compound",
+    "selectCompound": "Select Compound",
+    "acid": "Acid",
+    "base": "Base",
+    "selectAcid": "Select Acid",
+    "selectBase": "Select Base",
+    "freeElement": "Free Element (Metal)",
+    "selectElement": "Select Element",
+    "compoundForReplacement": "Compound",
+    "quantities": "Quantities (grams)",
+    "reactant1": "Reactant 1",
+    "reactant2": "Reactant 2",
+    "mix": "Mix",
+    "clear": "Clear",
+    "reactivityNote": "💡 Higher reactivity number = more reactive. Element must be MORE reactive than the metal in the compound.",
+    "observations": "Observations",
+    "result": "Result",
+    "equation": "Equation",
+    "volume": "Volume",
+    "selectCompoundForReplacement": "Select Compound",
+    "quantitiesInGrams": "Quantities (grams)",
+    "reactionPossible": "Reaction Possible!",
+    "noReaction": "No Reaction",
+    "selectReactantsToSeeEquation": "Select reactants to see equation",
+    "startReaction": "Start Reaction",
+    "cold": "Cold",
+    "hot": "Hot",
+    "reactionSpeed": "Reaction Speed"
+  },
+  "reactionAnalytics": {
+    "title": "Reaction Analytics",
+    "balancedEquation": "Balanced Equation",
+    "reactionProgress": "Reaction Progress",
+    "reactionRate": "Reaction Rate",
+    "productsFormed": "Products Formed",
+    "totalMassInput": "Total Mass Input",
+    "energy": "Energy",
+    "releasesHeat": "Releases heat",
+    "absorbsHeat": "Absorbs heat",
+    "stoichiometricRatio": "Stoichiometric Ratio",
+    "reactantsProducts": "Reactants : Products",
+    "limitingReagent": "⚠️ Limiting Reagent",
+    "limitingReagentDescription": "This reactant will run out first, limiting the reaction.",
+    "excess": "Excess",
+    "yieldAnalysis": "Yield Analysis",
+    "theoreticalYield": "Theoretical Yield",
+    "actualYield": "Actual Yield",
+    "percentYield": "Percent Yield",
+    "chemistryTips": "💡 Chemistry Tips",
+    "tipLimitingReagent": "• The limiting reagent determines max product yield",
+    "tipHigherTemperature": "• Higher temperature = faster reaction rate",
+    "tipExothermic": "• Exothermic reactions release energy as heat",
+    "tipStoichiometry": "• Stoichiometry predicts reactant/product ratios"
+  },
+  "leChatelierAnalytics": {
+    "equilibriumStatus": "Equilibrium Status",
+    "reactionQuotient": "Reaction Quotient (Q)",
+    "equilibriumConstant": "Equilibrium Constant (K)",
+    "systemStatus": "System Status",
+    "shiftingForward": "Q < K: Shifting Forward →",
+    "shiftingReverse": "Q > K: Shifting Reverse ←",
+    "atEquilibrium": "At Equilibrium ⇌",
+    "concentrations": "Concentrations (M)",
+    "reactantsProductsRatio": "Reactants ⇌ Products Ratio",
+    "currentConditions": "Current Conditions",
+    "reactionProperties": "Reaction Properties",
+    "type": "Type:",
+    "gasMoles": "Gas moles (L→R):",
+    "recentStresses": "Recent Stresses"
+  }
+}

@@ -16,6 +16,7 @@ import aiTutorService, {
   AIMessage,
   SimulationData,
 } from "../services/aiTutorService";
+import { useLanguage } from "../contexts/LanguageContext";
 
 interface AITutorPanelProps {
   simulationData: SimulationData;
@@ -28,11 +29,12 @@ const AITutorPanel = ({
   simulationData,
   className = "",
 }: AITutorPanelProps) => {
+  const { t, language } = useLanguage();
   const [mode, setMode] = useState<DisplayMode>("minimized");
   const [messages, setMessages] = useState<AIMessage[]>([
     {
       role: "assistant",
-      content: `Hi! I'm your ${simulationData.category} tutor 🎓 Ask me anything about this simulation!`,
+      content: t('aiTutor.subtitle'),
       timestamp: Date.now(),
     },
   ]);
@@ -60,7 +62,7 @@ const AITutorPanel = ({
   // Load suggestions on mount
   useEffect(() => {
     loadSuggestions();
-  }, [simulationData.simulationId]);
+  }, [simulationData.simulationId, language]);
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -68,7 +70,7 @@ const AITutorPanel = ({
   }, [messages]);
 
   const loadSuggestions = async () => {
-    const sug = await aiTutorService.getSuggestions(simulationData);
+    const sug = await aiTutorService.getSuggestions(simulationData, language);
     setSuggestions(sug);
   };
 
@@ -88,7 +90,8 @@ const AITutorPanel = ({
     try {
       const response = await aiTutorService.sendMessage(
         [...messages, userMessage],
-        simulationData
+        simulationData,
+        language
       );
 
       const assistantMessage: AIMessage = {

@@ -1,5 +1,6 @@
 import { Play, Pause, RotateCcw } from 'lucide-react';
 import { DiffusionParams } from '../../../types/simulation';
+import { useLanguage } from '../../../contexts/LanguageContext';
 
 interface DiffusionControlsProps {
   params: DiffusionParams;
@@ -40,11 +41,12 @@ const DiffusionControls = ({
   onToggleStopwatch,
   onReset
 }: DiffusionControlsProps) => {
+  const { t } = useLanguage();
   return (
     <div className="bg-gray-800 text-white rounded-2xl p-6 shadow-2xl">
       {/* Number of Particles */}
       <div className="mb-6">
-        <h3 className="font-bold text-lg mb-4">Number of Particles</h3>
+        <h3 className="font-bold text-lg mb-4">{t('simulationControls.numberOfParticles')}</h3>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -75,7 +77,7 @@ const DiffusionControls = ({
 
       {/* Mass */}
       <div className="mb-6">
-        <h3 className="font-bold text-lg mb-4">Mass (AMU)</h3>
+        <h3 className="font-bold text-lg mb-4">{t('simulationControls.mass')}</h3>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -108,7 +110,7 @@ const DiffusionControls = ({
 
       {/* Radius */}
       <div className="mb-6">
-        <h3 className="font-bold text-lg mb-4">Radius (pm)</h3>
+        <h3 className="font-bold text-lg mb-4">{t('simulationControls.radius')}</h3>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -141,7 +143,7 @@ const DiffusionControls = ({
 
       {/* Initial Temperature */}
       <div className="mb-6">
-        <h3 className="font-bold text-lg mb-4">Initial Temperature (K)</h3>
+        <h3 className="font-bold text-lg mb-4">{t('simulationControls.initialTemperature')}</h3>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -178,7 +180,7 @@ const DiffusionControls = ({
           onClick={onToggleDivider}
           className="btn btn-success w-full mb-6"
         >
-          Remove Divider
+          {t('simulationControls.removeDivider')}
         </button>
       )}
 
@@ -191,7 +193,7 @@ const DiffusionControls = ({
             onChange={onToggleCenterOfMass}
             className="checkbox checkbox-sm"
           />
-          <span>Center of Mass</span>
+          <span>{t('simulationControls.centerOfMass')}</span>
           <div className="ml-auto flex gap-1">
             <div className="w-3 h-3 border border-blue-500 rounded"></div>
             <div className="w-3 h-3 border border-red-500 rounded"></div>
@@ -205,7 +207,7 @@ const DiffusionControls = ({
             onChange={onToggleParticleFlow}
             className="checkbox checkbox-sm"
           />
-          <span>Particle Flow Rate</span>
+          <span>{t('simulationControls.particleFlowRate')}</span>
           <div className="ml-auto flex gap-1">
             <div className="w-3 h-1 bg-blue-500"></div>
             <div className="w-3 h-1 bg-blue-500"></div>
@@ -219,7 +221,7 @@ const DiffusionControls = ({
             onChange={onToggleScale}
             className="checkbox checkbox-sm"
           />
-          <span>Scale</span>
+          <span>{t('simulationControls.scale')}</span>
         </label>
 
         <label className="flex items-center gap-3 cursor-pointer">
@@ -229,7 +231,7 @@ const DiffusionControls = ({
             onChange={onToggleStopwatch}
             className="checkbox checkbox-sm"
           />
-          <span>Stopwatch</span>
+          <span>{t('simulationControls.stopwatch')}</span>
         </label>
       </div>
 
@@ -259,7 +261,7 @@ const DiffusionControls = ({
             onChange={() => onToggleSpeed()}
             className="radio radio-sm"
           />
-          <span>Normal</span>
+          <span>{t('simulationControls.normal')}</span>
         </label>
         <label className="flex items-center gap-3 cursor-pointer">
           <input
@@ -269,7 +271,7 @@ const DiffusionControls = ({
             onChange={() => onToggleSpeed()}
             className="radio radio-sm"
           />
-          <span>Slow</span>
+          <span>{t('simulationControls.slow')}</span>
         </label>
       </div>
     </div>

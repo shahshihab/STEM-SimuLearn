@@ -8,77 +8,59 @@ import {
   BookOpen,
   ArrowRight,
 } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 const Features = () => {
+  const { t } = useLanguage();
   const features = [
     {
-      title: "Physics Simulations",
-      description:
-        "Explore mechanics, thermodynamics, electromagnetism, and quantum physics through interactive experiments.",
+      titleKey: "features.disciplines.physics.title",
+      descriptionKey: "features.disciplines.physics.description",
       icon: <Atom className="w-8 h-8" />,
       color: "primary",
-      experiments: [
-        // "Projectile Motion",
-        // "Pendulum Oscillation",
-        // "Wave Interference",
-        // "Circuit Builder",
-      ],
+      shortName: "Physics",
+      experiments: [],
     },
     {
-      title: "Chemistry Lab",
-      description:
-        "Perform virtual chemical reactions, explore molecular structures, and understand chemical principles safely.",
+      titleKey: "features.disciplines.chemistry.title",
+      descriptionKey: "features.disciplines.chemistry.description",
       icon: <Beaker className="w-8 h-8" />,
       color: "secondary",
-      experiments: [
-        // "Acid-Base Titration",
-        // "Molecular Modeling",
-        // "Reaction Kinetics",
-        // "Periodic Table",
-      ],
+      shortName: "Chemistry",
+      experiments: [],
     },
     {
-      title: "Biology Exploration",
-      description:
-        "Dive into cellular processes, genetics, ecosystems, and human anatomy with detailed visualizations.",
+      titleKey: "features.disciplines.biology.title",
+      descriptionKey: "features.disciplines.biology.description",
       icon: <Dna className="w-8 h-8" />,
       color: "accent",
-      experiments: [
-        // "Cell Division",
-        // "DNA Replication",
-        // "Photosynthesis",
-        // "Human Body Systems",
-      ],
+      shortName: "Biology",
+      experiments: [],
     },
     {
-      title: "Mathematics Toolkit",
-      description:
-        "Visualize functions, solve equations, explore geometry, and understand statistical concepts interactively.",
+      titleKey: "features.disciplines.math.title",
+      descriptionKey: "features.disciplines.math.description",
       icon: <Calculator className="w-8 h-8" />,
       color: "info",
-      experiments: [
-        // "Graph Plotter",
-        // "Calculus Visualizer",
-        // "3D Geometry",
-        // "Statistics Lab",
-      ],
+      shortName: "Mathematics",
+      experiments: [],
     },
   ];
 
   const additionalFeatures = [
     {
-      title: "Real-time Collaboration",
-      description: "Work together with classmates on experiments in real-time",
+      titleKey: "features.additional.collaboration.title",
+      descriptionKey: "features.additional.collaboration.description",
       icon: <Users className="w-6 h-6" />,
     },
     {
-      title: "Progress Tracking",
-      description: "Monitor your learning journey with detailed analytics",
+      titleKey: "features.additional.progress.title",
+      descriptionKey: "features.additional.progress.description",
       icon: <BarChart className="w-6 h-6" />,
     },
     {
-      title: "Curriculum Aligned",
-      description: "Content aligned with international science standards",
+      titleKey: "features.additional.curriculum.title",
+      descriptionKey: "features.additional.curriculum.description",
       icon: <BookOpen className="w-6 h-6" />,
     },
   ];
@@ -88,12 +70,11 @@ const Features = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Four Disciplines,{" "}
-            <span className="text-primary">Endless Possibilities</span>
+            {t('features.mainTitle')}{" "}
+            <span className="text-primary">{t('features.mainTitleHighlight')}</span>
           </h2>
           <p className="text-lg text-base-content/70 max-w-2xl mx-auto">
-            Access a comprehensive suite of interactive simulations designed to
-            make complex concepts easy to understand
+            {t('features.mainSubtitle')}
           </p>
         </div>
 
@@ -110,10 +91,10 @@ const Features = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="card-title text-2xl mb-3">
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </h3>
                     <p className="text-base-content/70 mb-4">
-                      {feature.description}
+                      {t(feature.descriptionKey)}
                     </p>
 
                     <div className="flex flex-wrap gap-2 mb-4">
@@ -128,7 +109,7 @@ const Features = () => {
                     </div>
 
                     <button className="btn btn-primary btn-sm">
-                      Explore {feature.title.split(" ")[0]}
+                      {t('features.exploreButton')} {feature.shortName}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -147,9 +128,9 @@ const Features = () => {
             >
               <div className="card-body items-center text-center">
                 <div className="text-primary mb-3">{item.icon}</div>
-                <h3 className="card-title text-lg">{item.title}</h3>
+                <h3 className="card-title text-lg">{t(item.titleKey)}</h3>
                 <p className="text-sm text-base-content/70">
-                  {item.description}
+                  {t(item.descriptionKey)}
                 </p>
               </div>
             </div>

@@ -12,6 +12,8 @@ import {
   Zap,
 } from "lucide-react";
 import { SimulationConfig } from "../simulations/types/simulationTypes";
+import { useLanguage } from "../contexts/LanguageContext";
+import { getTranslatedConfig } from "../utils/configTranslation";
 
 interface ExperimentDetailPageProps {
   config: SimulationConfig;
@@ -19,6 +21,14 @@ interface ExperimentDetailPageProps {
 
 const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  
+  // Get config ID from route (e.g., 'diffusion', 'lechatelier', 'reactionlab')
+  const configId = config.id.includes('diffusion') ? 'diffusion' : 
+                   config.id.includes('chatelier') ? 'lechatelier' : 
+                   config.id.includes('reaction') ? 'reactionlab' : '';
+  
+  const translatedConfig = configId ? getTranslatedConfig(configId, t) : null;
 
   const categoryColors = {
     physics: {
@@ -66,9 +76,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="font-medium">
-              Back to{" "}
-              {config.category.charAt(0).toUpperCase() +
-                config.category.slice(1)}
+              {t('simulations.actions.back')}
             </span>
           </Link>
 
@@ -79,21 +87,20 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                 <div
                   className={`px-3 py-1.5 rounded-full text-sm font-semibold ${colors.badge} backdrop-blur-sm border`}
                 >
-                  {config.difficulty.charAt(0).toUpperCase() +
-                    config.difficulty.slice(1)}
+                  {t(`simulationDetail.difficulties.${config.difficulty}`)}
                 </div>
                 <div className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 py-1.5 rounded-full text-sm">
                   <Clock className="w-4 h-4" />
-                  <span>{config.duration} minutes</span>
+                  <span>{config.duration} {t('simulationDetail.minutes')}</span>
                 </div>
               </div>
 
               <h1 className="text-5xl font-bold mb-4 leading-tight">
-                {config.name}
+                {translatedConfig?.name || config.name}
               </h1>
 
               <p className="text-xl text-white/90 mb-8 leading-relaxed">
-                {config.description}
+                {translatedConfig?.description || config.description}
               </p>
 
               <button
@@ -101,7 +108,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                 className={`bg-gradient-to-r ${colors.button} text-white font-bold px-8 py-4 rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 flex items-center gap-3 text-lg group`}
               >
                 <Play className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                Launch Simulation
+                {t('simulationDetail.startButton')}
                 <Zap className="w-5 h-5 group-hover:rotate-12 transition-transform" />
               </button>
             </div>
@@ -132,10 +139,10 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                 >
                   <BookOpen className="w-6 h-6 text-white" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-800">Overview</h2>
+                <h2 className="text-2xl font-bold text-gray-800">{t('simulationDetail.overview')}</h2>
               </div>
               <p className="text-gray-700 leading-relaxed text-lg">
-                {config.longDescription}
+                {translatedConfig?.longDescription || config.longDescription}
               </p>
             </div>
 
@@ -148,7 +155,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     <Zap className="w-6 h-6 text-white" />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-800">
-                    How It Works
+                    {t('simulationDetail.howItWorks')}
                   </h2>
                 </div>
 
@@ -158,7 +165,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                       Simulation Mechanics
                     </h3>
                     <p className="text-gray-700 leading-relaxed text-lg whitespace-pre-line">
-                      {config.simulationDetails.howItWorks}
+                      {translatedConfig?.simulationDetails.howItWorks || config.simulationDetails.howItWorks}
                     </p>
                   </div>
 
@@ -167,7 +174,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                       Key Concepts
                     </h3>
                     <ul className="space-y-2">
-                      {config.simulationDetails.keyConcepts.map(
+                      {(translatedConfig?.simulationDetails.keyConcepts || config.simulationDetails.keyConcepts).map(
                         (concept, index) => (
                           <li
                             key={index}
@@ -188,7 +195,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                       Controls Guide
                     </h3>
                     <ul className="space-y-3">
-                      {config.simulationDetails.controls.map(
+                      {(translatedConfig?.simulationDetails.controls || config.simulationDetails.controls).map(
                         (control, index) => (
                           <li
                             key={index}
@@ -210,10 +217,10 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                         <Lightbulb className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
                         <div>
                           <h4 className="font-semibold text-yellow-800 mb-1">
-                            Pro Tip
+                            {t('simulationDetail.tips')}
                           </h4>
                           <p className="text-yellow-700">
-                            {config.simulationDetails.proTip}
+                            {translatedConfig?.simulationDetails.proTip || config.simulationDetails.proTip}
                           </p>
                         </div>
                       </div>
@@ -232,11 +239,11 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                   <Target className="w-6 h-6 text-white" />
                 </div>
                 <h2 className="text-2xl font-bold text-gray-800">
-                  Learning Objectives
+                  {t('simulationDetail.objectives')}
                 </h2>
               </div>
-              <div className="space-y-4">
-                {config.objectives.map((objective, index) => (
+              <ul className="space-y-3">
+                {(translatedConfig?.objectives || config.objectives).map((objective, index) => (
                   <div key={index} className="flex items-start gap-4 group">
                     <div
                       className={`mt-1 w-6 h-6 bg-gradient-to-br ${colors.primary} rounded-full flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform`}
@@ -248,7 +255,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     </p>
                   </div>
                 ))}
-              </div>
+              </ul>
             </div>
 
             {/* Prerequisites */}
@@ -265,19 +272,19 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                 <li className="flex items-start gap-3">
                   <span className="text-amber-600 mt-1">•</span>
                   <span className="text-lg">
-                    Basic understanding of {config.category} concepts
+                    {t('simulationDetail.prerequisitesList.basic').replace('{category}', config.category)}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-amber-600 mt-1">•</span>
                   <span className="text-lg">
-                    Familiarity with scientific method and experimentation
+                    {t('simulationDetail.prerequisitesList.scientific')}
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-amber-600 mt-1">•</span>
                   <span className="text-lg">
-                    No prior simulation experience required
+                    {t('simulationDetail.prerequisitesList.noExperience')}
                   </span>
                 </li>
               </ul>
@@ -299,7 +306,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     1
                   </div>
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    Click "Launch Simulation" to open the interactive experiment
+                    {t('simulationDetail.steps.launch')}
                   </p>
                 </div>
                 <div className="flex items-start gap-4">
@@ -307,7 +314,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     2
                   </div>
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    Adjust parameters using the control panel on the right side
+                    {t('simulationDetail.steps.adjust')}
                   </p>
                 </div>
                 <div className="flex items-start gap-4">
@@ -315,7 +322,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     3
                   </div>
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    Observe changes in real-time and take notes of patterns
+                    {t('simulationDetail.steps.observe')}
                   </p>
                 </div>
                 <div className="flex items-start gap-4">
@@ -323,8 +330,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                     4
                   </div>
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    Reset and experiment with different values to explore
-                    thoroughly
+                    {t('simulationDetail.steps.reset')}
                   </p>
                 </div>
               </div>
@@ -336,7 +342,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
             {/* Quick Info Card */}
             <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 sticky top-6">
               <h3 className="text-lg font-bold text-gray-800 mb-6">
-                Quick Info
+                {t('simulationDetail.quickInfo')}
               </h3>
 
               <div className="space-y-5">
@@ -348,10 +354,10 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 font-medium">
-                      Duration
+                      {t('simulationDetail.duration')}
                     </p>
                     <p className="text-lg font-bold text-gray-800">
-                      {config.duration} minutes
+                      {config.duration} {t('simulationDetail.minutes')}
                     </p>
                   </div>
                 </div>
@@ -364,10 +370,10 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 font-medium">
-                      Difficulty
+                      {t('simulationDetail.difficulty')}
                     </p>
-                    <p className="text-lg font-bold text-gray-800 capitalize">
-                      {config.difficulty}
+                    <p className="text-lg font-bold text-gray-800">
+                      {t(`simulationDetail.difficulties.${config.difficulty}`)}
                     </p>
                   </div>
                 </div>
@@ -380,10 +386,10 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                   </div>
                   <div>
                     <p className="text-sm text-gray-500 font-medium">
-                      Objectives
+                      {t('simulationDetail.objectives')}
                     </p>
                     <p className="text-lg font-bold text-gray-800">
-                      {config.objectives.length} learning goals
+                      {(translatedConfig?.objectives || config.objectives).length} {t('simulationDetail.learningGoals')}
                     </p>
                   </div>
                 </div>
@@ -391,7 +397,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
 
               <div className="mt-8 pt-6 border-t border-gray-200">
                 <h4 className="text-sm font-semibold text-gray-600 mb-3">
-                  Topics Covered
+                  {t('simulationDetail.topicsCovered')}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {config.tags.map((tag, index) => (
@@ -410,7 +416,7 @@ const ExperimentDetailPage = ({ config }: ExperimentDetailPageProps) => {
                 className={`w-full mt-8 bg-gradient-to-r ${colors.button} text-white font-bold px-6 py-4 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3 group`}
               >
                 <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                Start Experiment
+                {t('simulationDetail.startExperiment')}
               </button>
             </div>
           </div>

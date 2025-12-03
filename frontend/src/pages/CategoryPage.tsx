@@ -11,8 +11,11 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getSimulationsByCategory, categories, comingSoonSimulations } from "../simulations/registry";
+import { useLanguage } from '../contexts/LanguageContext';
+import { getTranslatedConfig } from '../utils/configTranslation';
 
 const CategoryPage = () => {
+  const { t } = useLanguage();
   const { category } = useParams<{ category: string }>();
   
   if (!category || !categories[category]) {
@@ -42,7 +45,7 @@ const CategoryPage = () => {
                 <div className="flex items-center gap-3">
                   <ArrowLeft className="w-5 h-5 text-gray-600 group-hover:text-purple-600 transition-colors" />
                   <span className="font-medium text-gray-700 group-hover:text-purple-700">
-                    All Subjects
+                    {t('simulations.categories.all')}
                   </span>
                 </div>
               </Link>
@@ -59,10 +62,10 @@ const CategoryPage = () => {
 
                 <div>
                   <h1 className={`text-4xl font-bold bg-gradient-to-r ${categoryInfo.gradient} bg-clip-text text-transparent mb-2`}>
-                    {categoryInfo.name}
+                    {t(`footer.sections.subjects.${category}`)}
                   </h1>
                   <p className="text-gray-600 text-lg max-w-2xl leading-relaxed">
-                    {categoryInfo.description}
+                    {t(`simulations.categoryDescriptions.${category}`)}
                   </p>
                 </div>
               </div>
@@ -74,7 +77,7 @@ const CategoryPage = () => {
                   {categorySimulations.length}
                 </div>
                 <div className="text-sm opacity-90">
-                  {categorySimulations.length === 1 ? "Active Experiment" : "Active Experiments"}
+                  {categorySimulations.length === 1 ? t('nav.simulations').slice(0, -1) : t('nav.simulations')}
                 </div>
               </div>
             </div>
@@ -91,10 +94,10 @@ const CategoryPage = () => {
               <div className={`w-1 h-8 bg-gradient-to-b ${categoryInfo.gradient} rounded-full`} />
               <div>
                 <h2 className="text-3xl font-bold text-gray-800 mb-2">
-                  Laboratory Experiments
+                  {t('simulations.title')} {t('nav.simulations')}
                 </h2>
                 <p className="text-gray-600">
-                  Interactive simulations to explore {category} principles
+                  {t('simulations.subtitle')}
                 </p>
               </div>
             </div>
@@ -129,7 +132,7 @@ const CategoryPage = () => {
                             : "bg-pink-100 text-pink-800 border-pink-200"
                         }`}
                       >
-                        {sim.difficulty.charAt(0).toUpperCase() + sim.difficulty.slice(1)}
+                        {t(`simulationDetail.difficulties.${sim.difficulty}`)}
                       </div>
                     </div>
                   </div>
@@ -137,13 +140,19 @@ const CategoryPage = () => {
                   <div className="card-body p-6">
                     <div className="flex items-start justify-between mb-3">
                       <h3 className="text-xl font-bold text-gray-800 group-hover:text-purple-700 transition-colors leading-tight">
-                        {sim.name}
+                        {(() => {
+                          const configId = sim.id.includes('diffusion') ? 'diffusion' : sim.id.includes('chatelier') ? 'lechatelier' : sim.id.includes('reaction') ? 'reactionlab' : '';
+                          return configId ? getTranslatedConfig(configId, t).name : sim.name;
+                        })()}
                       </h3>
                       <Sparkles className="w-5 h-5 text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
 
                     <p className="text-gray-600 text-sm mb-5 leading-relaxed line-clamp-2">
-                      {sim.description}
+                      {(() => {
+                        const configId = sim.id.includes('diffusion') ? 'diffusion' : sim.id.includes('chatelier') ? 'lechatelier' : sim.id.includes('reaction') ? 'reactionlab' : '';
+                        return configId ? getTranslatedConfig(configId, t).description : sim.description;
+                      })()}
                     </p>
 
                     {/* Meta Info */}
@@ -151,11 +160,11 @@ const CategoryPage = () => {
                       <div className="flex items-center gap-4">
                         <div className="flex items-center gap-2">
                           <Clock className="w-4 h-4" />
-                          <span>{sim.duration} min</span>
+                          <span>{sim.duration} {t('simulations.min')}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <Target className="w-4 h-4" />
-                          <span>{sim.objectives.length} objectives</span>
+                          <span>{sim.objectives.length} {t('simulationDetail.objectives').toLowerCase()}</span>
                         </div>
                       </div>
                     </div>
@@ -178,7 +187,7 @@ const CategoryPage = () => {
                     {/* CTA */}
                     <div className="card-actions">
                       <button className={`w-full bg-gradient-to-r ${categoryInfo.gradient} hover:opacity-90 text-white font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg transform hover:scale-[1.02] flex items-center justify-center gap-3 group/btn`}>
-                        <span>Start Experiment</span>
+                        <span>{t('simulations.actions.start')}</span>
                         <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
                       </button>
                     </div>
@@ -196,10 +205,10 @@ const CategoryPage = () => {
               <div className="w-1 h-8 bg-gradient-to-b from-gray-400 to-gray-500 rounded-full" />
               <div>
                 <h2 className="text-3xl font-bold text-gray-800 mb-2">
-                  Future Experiments
+                  {t('simulations.comingSoon.title')}
                 </h2>
                 <p className="text-gray-600">
-                  Exciting new simulations in development
+                  {t('simulations.comingSoon.subtitle')}
                 </p>
               </div>
             </div>
@@ -214,7 +223,7 @@ const CategoryPage = () => {
 
                   <div className="absolute top-4 right-4 z-20">
                     <div className="bg-gray-500/80 text-white px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm border border-gray-600/30">
-                      Coming Soon
+                      {t('simulations.comingSoon.badge')}
                     </div>
                   </div>
 
@@ -234,7 +243,7 @@ const CategoryPage = () => {
                     </p>
 
                     <button className="w-full bg-gray-400 text-white font-semibold py-3.5 rounded-xl cursor-not-allowed flex items-center justify-center gap-3">
-                      <span>In Development</span>
+                      <span>{t('simulations.comingSoon.inDevelopment')}</span>
                       <Atom className="w-4 h-4 animate-spin" />
                     </button>
                   </div>
@@ -251,16 +260,16 @@ const CategoryPage = () => {
               <Beaker className="w-16 h-16 text-gray-600" />
             </div>
             <h3 className="text-3xl font-bold text-gray-800 mb-4">
-              {categoryInfo.name} Lab Under Construction
+              {t('simulations.emptyState.title').replace('{category}', categoryInfo.name)}
             </h3>
             <p className="text-gray-600 text-lg mb-8 max-w-md mx-auto leading-relaxed">
-              We're preparing exciting {category} experiments for you. Check back soon!
+              {t('simulations.emptyState.subtitle').replace('{category}', category)}
             </p>
             <Link
               to="/simulations"
               className={`bg-gradient-to-r ${categoryInfo.gradient} text-white font-semibold px-8 py-4 rounded-2xl hover:shadow-xl transition-all duration-300 inline-flex items-center gap-3`}
             >
-              Explore Other Subjects
+              {t('simulations.emptyState.exploreOther')}
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

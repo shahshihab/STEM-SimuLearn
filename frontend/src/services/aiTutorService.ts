@@ -24,12 +24,14 @@ class AITutorService {
 
   async sendMessage(
     messages: AIMessage[],
-    simulationData: SimulationData
+    simulationData: SimulationData,
+    language: string = 'en'
   ): Promise<string> {
     try {
       const response = await axiosClient.post("/api/ai/chat", {
         messages,
         simulationData,
+        language,
       });
 
       if (response.data.success) {
@@ -45,9 +47,10 @@ class AITutorService {
     }
   }
 
-  async getSuggestions(simulationData: SimulationData): Promise<string[]> {
+  async getSuggestions(simulationData: SimulationData, language: string = 'en'): Promise<string[]> {
     try {
       const response = await axiosClient.post("/api/ai/suggestions", {
+        language,
         simulationData,
       });
 

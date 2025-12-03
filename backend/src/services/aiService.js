@@ -19,8 +19,12 @@ class AIService {
   }
 
   // System prompts for different categories
-  getSystemPrompt(category) {
-    const basePrompt = `You are an enthusiastic and knowledgeable STEM tutor helping students understand interactive science simulations.
+  getSystemPrompt(category, language = 'en') {
+    const languageInstruction = language === 'bn' 
+      ? '\n\nIMPORTANT: You MUST respond in Bengali (Bangla) language. Use Bengali script (বাংলা) for all responses.'
+      : '\n\nIMPORTANT: You MUST respond in English language.';
+    
+    const basePrompt = `You are an enthusiastic and knowledgeable STEM tutor helping students understand interactive science simulations.${languageInstruction}
 
 Your teaching style:
 - Clear and concise (keep responses under 150 words unless explaining complex topics)
@@ -110,9 +114,9 @@ Tags: ${metadata?.tags?.join(", ") || "N/A"}
   }
 
   // Main chat function
-  async chat(messages, simulationData) {
+  async chat(messages, simulationData, language = 'en') {
     try {
-      const systemPrompt = this.getSystemPrompt(simulationData.category);
+      const systemPrompt = this.getSystemPrompt(simulationData.category, language);
       const contextInfo = this.buildContext(simulationData);
 
       // Prepare chat history - filter out system messages and ensure proper format
@@ -166,9 +170,13 @@ Tags: ${metadata?.tags?.join(", ") || "N/A"}
   }
 
   // Generate suggested questions based on simulation
-  async generateSuggestions(simulationData) {
+  async generateSuggestions(simulationData, language = 'en') {
     try {
-      const prompt = `Based on this simulation, suggest 4 short, curious questions a student might ask:
+      const languageInstruction = language === 'bn' 
+        ? 'Generate questions in Bengali (বাংলা) language.'
+        : 'Generate questions in English language.';
+      
+      const prompt = `Based on this simulation, suggest 4 short, curious questions a student might ask. ${languageInstruction}
 
 Simulation: ${simulationData.metadata?.name}
 Category: ${simulationData.category}

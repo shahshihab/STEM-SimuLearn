@@ -2,8 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Beaker, Atom, CircuitBoard, Brain } from "lucide-react";
 import { Dna, Calculator } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
+import LanguageSwitcher from "./LanguageSwitcher";
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const Logo = () => (
     <div className="flex items-center space-x-3">
@@ -44,7 +48,7 @@ const Navbar = () => {
           STEM SimuLearn
         </span>
         <span className="text-xs text-gray-500 font-medium">
-          The Interactive Virtual Science Lab
+          {t('nav.tagline')}
         </span>
       </div>
     </div>
@@ -68,34 +72,32 @@ const Navbar = () => {
                 href="#features"
                 className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors"
               >
-                Features
+                {t('footer.sections.product.features')}
               </a>
-              <a
-                href="#simulations"
+              <Link
+                to="/simulations"
                 className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors"
               >
-                <Link to="/simulations">Simulations</Link>
-              </a>
+                {t('nav.simulations')}
+              </Link>
               <a
                 href="#subjects"
                 className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors"
               >
-                Subjects
+                {t('footer.sections.subjects.title')}
               </a>
               <a
                 href="#resources"
                 className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors"
               >
-                Resources
+                {t('footer.sections.resources.title')}
               </a>
             </div>
 
             <div className="flex items-center space-x-4 ml-6">
-              <button className="text-sm font-medium text-gray-700 hover:text-blue-600 transition-colors px-3 py-2">
-                Sign In
-              </button>
+              <LanguageSwitcher />
               <button className="bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:shadow-lg transition-all duration-200 hover:scale-105">
-                Start Learning
+                {t('hero.ctaPrimary')}
               </button>
             </div>
           </div>
@@ -194,11 +196,11 @@ const Navbar = () => {
               </div>
 
               <div className="border-t border-gray-200 pt-4 px-4 space-y-3">
-                <button className="w-full text-center text-sm font-medium text-gray-700 py-2 rounded-lg hover:bg-gray-50 transition-colors">
-                  Sign In
-                </button>
+                <div className="mb-3">
+                  <LanguageSwitcher />
+                </div>
                 <button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white text-sm font-medium py-2 rounded-lg hover:shadow-lg transition-all">
-                  Start Learning
+                  {t('hero.ctaPrimary')}
                 </button>
               </div>
             </div>
